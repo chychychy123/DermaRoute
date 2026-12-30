@@ -1,0 +1,19 @@
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{ISIC 2017}&\multicolumn{3}{c}{ISIC 2018}&\multicolumn{3}{c}{PH$^2$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Predictor & IoU & DSC & B-IoU & IoU & DSC & B-IoU & IoU & DSC & B-IoU \\
+\midrule
+U-Net & 76.03$\pm$0.42 & 86.39$\pm$0.27 & 46.45$\pm$0.42 & 77.91$\pm$0.49 & 87.58$\pm$0.31 & 39.21$\pm$0.75 & 80.49$\pm$0.31 & 89.19$\pm$0.19 & 32.10$\pm$0.54 \\
+UltraLBM-UNet & 77.54$\pm$0.22 & 87.35$\pm$0.14 & 47.86$\pm$0.65 & 78.47$\pm$0.27 & 87.94$\pm$0.17 & 41.70$\pm$0.54 & 83.73$\pm$0.14 & 91.15$\pm$0.08 & 35.04$\pm$1.84 \\
+\midrule
+Block 12 & 80.83$\pm$0.10 & 89.40$\pm$0.06 & 46.52$\pm$0.40 & 80.45$\pm$0.19 & 89.17$\pm$0.11 & 39.69$\pm$0.34 & 84.97$\pm$0.48 & 91.87$\pm$0.28 & 35.57$\pm$1.40 \\
+Block 6 & 80.90$\pm$0.25 & 89.44$\pm$0.15 & 49.98$\pm$0.48 & 81.41$\pm$0.09 & 89.75$\pm$0.06 & 41.89$\pm$0.53 & 85.40$\pm$0.14 & 92.13$\pm$0.08 & 36.23$\pm$0.57 \\
+Joint head & 81.81$\pm$0.39 & 90.00$\pm$0.24 & 49.44$\pm$0.53 & 81.15$\pm$0.37 & 89.60$\pm$0.22 & 40.97$\pm$0.45 & 85.36$\pm$0.50 & 92.10$\pm$0.29 & 35.53$\pm$1.47 \\
+Two heads & 81.91$\pm$0.12 & 90.06$\pm$0.07 & 49.58$\pm$0.34 & 82.26$\pm$0.04 & 90.27$\pm$0.02 & 41.74$\pm$0.12 & 85.65$\pm$0.20 & 92.27$\pm$0.11 & 36.14$\pm$0.52 \\
+\midrule
+U + Region & 81.06$\pm$0.19 & 89.54$\pm$0.12 & 48.91$\pm$0.45 & 81.90$\pm$0.27 & 90.05$\pm$0.16 & 41.21$\pm$0.71 & 85.11$\pm$0.11 & 91.95$\pm$0.06 & 34.52$\pm$0.35 \\
+U + Contour & 79.65$\pm$0.31 & 88.67$\pm$0.19 & 50.22$\pm$0.63 & 80.95$\pm$0.17 & 89.47$\pm$0.11 & 42.12$\pm$0.49 & 83.71$\pm$0.26 & 91.13$\pm$0.15 & 35.07$\pm$0.62 \\
+\midrule
+Equal logits & 81.60$\pm$0.10 & 89.87$\pm$0.06 & 50.54$\pm$0.48 & 82.53$\pm$0.16 & 90.43$\pm$0.10 & 42.26$\pm$0.30 & 85.43$\pm$0.12 & 92.14$\pm$0.07 & 36.03$\pm$0.45 \\
+\textbf{DermaRoute} & \textbf{\boldmath 81.84$\pm$0.18} & \textbf{\boldmath 90.01$\pm$0.11} & \textbf{\boldmath 50.80$\pm$0.51} & \textbf{\boldmath 82.43$\pm$0.10} & \textbf{\boldmath 90.37$\pm$0.06} & \textbf{\boldmath 42.38$\pm$0.46} & \textbf{\boldmath 85.47$\pm$0.10} & \textbf{\boldmath 92.17$\pm$0.06} & \textbf{\boldmath 36.13$\pm$0.36} \\
+\bottomrule\end{tabular*}

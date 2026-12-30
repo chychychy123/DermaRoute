@@ -1,0 +1,11 @@
+# Loss histories and checkpoint selection
+
+The two ISIC sources each contribute three independent fits per method, using seeds 42, 43 and 44. U denotes U-Net. Mid (key mid) and deep denote independent single-depth decoders of frozen DINOv2 blocks 6 and 12, respectively. The non-selected input block was zeroed in each head. These histories do not include the joint decoder. The final spatial combination has no fitted parameters of its own and no optimization trace.
+
+Each run contributes 300 raw-model training losses and 60 internal validation losses. The objective adds pixel BCE to the mean per-image soft Dice loss with unit smoothing. The training log for U-Net averages its minibatch means equally. The two heads weight minibatch means by their image counts. Training losses thus describe the registered trajectory of each model and are not a perfectly matched cross-model estimator. U-Net uses BCE with logits, and the heads use BCE on probabilities. Internal validation evaluates the entire holdout with the end-of-epoch exponential moving average, decay 0.9, after every fifth epoch. Holdouts contain 149 ISIC 2017 and 188 ISIC 2018 images. No PH2 or ISIC evaluation image contributes to a selection loss.
+
+* loss_curves.csv stores each training epoch and the measured validation loss when available. Empty fields indicate no evaluation at that epoch. is_selected marks the earliest internal loss minimum within that run.
+* loss_mean.csv contains equal-weight means and sample standard deviations across the three seeds, at matched epochs. Select checkpoints on individual runs, never on this mean curve.
+* loss_provenance.csv records source filenames and SHA-256 digests for the training and validation logs, selection manifest and selected state. U-Net uses a single history.jsonl holding train_loss and internal, with selection in complete.json and weights in selected.pt. Each decoder uses epochs.jsonl (train_loss), internal_validation.jsonl (loss), selection_manifest.json and final.pt. All selections match the paper's per-run epoch table and were independently verified against the original manifests and checkpoint hashes.
+
+The exported tables contain no host information, original image names or data paths.
